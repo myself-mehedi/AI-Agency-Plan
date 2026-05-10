@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Real Estate AI Agency — Complete Roadmap</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Mono:wght@300;400;500&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0a0a0f;
+    --surface: #12121a;
+    --surface2: #1a1a26;
+    --border: #2a2a3a;
+    --accent: #ff6b35;
+    --accent2: #4ecdc4;
+    --accent3: #ffe66d;
+    --text: #e8e8f0;
+    --muted: #6b6b8a;
+    --green: #51cf66;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Mono', monospace;
+    min-height: 100vh;
+    overflow-x: hidden;
+  }
+
+  /* Background grid */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image:
+      linear-gradient(rgba(78,205,196,0.03) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(78,205,196,0.03) 1px, transparent 1px);
+    background-size: 40px 40px;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  .container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 24px 80px;
+    position: relative;
+    z-index: 1;
+  }
+
+  /* Header */
+  .header {
+    margin-bottom: 60px;
+    border-bottom: 1px solid var(--border);
+    padding-bottom: 40px;
+  }
+
+  .eyebrow {
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.2em;
+    color: var(--accent);
+    text-transform: uppercase;
+    margin-bottom: 16px;
+  }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(32px, 6vw, 56px);
+    font-weight: 800;
+    line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 20px;
+  }
+
+  h1 span {
+    color: var(--accent);
+    font-style: italic;
+    font-family: 'Instrument Serif', serif;
+  }
+
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    line-height: 1.6;
+    max-width: 560px;
+  }
+
+  /* Nav tabs */
+  .nav {
+    display: flex;
+    gap: 4px;
+    margin-bottom: 40px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    padding: 4px;
+    border-radius: 10px;
+    flex-wrap: wrap;
+  }
+
+  .nav-btn {
+    flex: 1;
+    min-width: 120px;
+    padding: 10px 16px;
+    background: none;
+    border: none;
+    color: var(--muted);
+    font-family: 'DM Mono', monospace;
+    font-size: 11px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    border-radius: 7px;
+    transition: all 0.2s;
+    white-space: nowrap;
+  }
+
+  .nav-btn:hover { color: var(--text); background: var(--surface2); }
+  .nav-btn.active {
+    background: var(--accent);
+    color: #fff;
+    font-weight: 500;
+  }
+
+  /* Sections */
+  .section { display: none; }
+  .section.active { display: block; }
+
+  /* Section header */
+  .section-header {
+    margin-bottom: 32px;
+  }
+
+  .section-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 28px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .section-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.6;
+  }
+
+  /* Service cards */
+  .service-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+    transition: border-color 0.2s, transform 0.2s;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .service-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0; right: 0;
+    height: 2px;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    opacity: 0;
+    transition: opacity 0.2s;
+  }
+
+  .service-card:hover {
+    border-color: var(--accent);
+    transform: translateY(-2px);
+  }
+
+  .service-card:hover::before { opacity: 1; }
+
+  .card-top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    margin-bottom: 16px;
+    flex-wrap: wrap;
+  }
+
+  .card-icon {
+    font-size: 28px;
+    line-height: 1;
+  }
+
+  .card-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .card-price {
+    font-size: 12px;
+    color: var(--accent2);
+    letter-spacing: 0.05em;
+  }
+
+  .badge {
+    padding: 4px 12px;
+    border-radius: 100px;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .badge-core { background: rgba(255,107,53,0.15); color: var(--accent); border: 1px solid rgba(255,107,53,0.3); }
+  .badge-upsell { background: rgba(78,205,196,0.15); color: var(--accent2); border: 1px solid rgba(78,205,196,0.3); }
+  .badge-premium { background: rgba(255,230,109,0.15); color: var(--accent3); border: 1px solid rgba(255,230,109,0.3); }
+
+  .card-desc {
+    color: var(--muted);
+    font-size: 13px;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+
+  .pain-box {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+
+  .pain-box strong {
+    color: var(--accent3);
+    display: block;
+    margin-bottom: 4px;
+    font-size: 11px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .deliverables {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .tag {
+    background: var(--surface2);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 4px 10px;
+    font-size: 11px;
+    color: var(--text);
+  }
+
+  /* Skills section */
+  .skill-phase {
+    margin-bottom: 40px;
+  }
+
+  .phase-header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+
+  .phase-number {
+    width: 40px;
+    height: 40px;
+    background: var(--accent);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: 16px;
+    color: #fff;
+    flex-shrink: 0;
+  }
+
+  .phase-info h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  .phase-info p {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 2px;
+  }
+
+  .skill-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+    gap: 12px;
+  }
+
+  .skill-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+    transition: border-color 0.2s;
+  }
+
+  .skill-item:hover { border-color: var(--accent2); }
+
+  .skill-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 10px;
+  }
+
+  .skill-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+  }
+
+  .skill-time {
+    font-size: 10px;
+    color: var(--accent2);
+    background: rgba(78,205,196,0.1);
+    border: 1px solid rgba(78,205,196,0.2);
+    padding: 3px 8px;
+    border-radius: 100px;
+    white-space: nowrap;
+  }
+
+  .skill-desc {
+    color: var(--muted);
+    font-size: 12px;
+    line-height: 1.6;
+    margin-bottom: 12px;
+  }
+
+  .resource-link {
+    font-size: 11px;
+    color: var(--accent);
+    text-decoration: none;
+    letter-spacing: 0.05em;
+  }
+
+  .resource-link::before { content: '→ '; }
+
+  /* Roadmap timeline */
+  .timeline {
+    position: relative;
+    padding-left: 32px;
+  }
+
+  .timeline::before {
+    content: '';
+    position: absolute;
+    left: 10px;
+    top: 0;
+    bottom: 0;
+    width: 1px;
+    background: linear-gradient(180deg, var(--accent), var(--accent2), transparent);
+  }
+
+  .timeline-item {
+    position: relative;
+    margin-bottom: 32px;
+  }
+
+  .timeline-dot {
+    position: absolute;
+    left: -27px;
+    top: 4px;
+    width: 12px;
+    height: 12px;
+    border-radius: 50%;
+    background: var(--accent);
+    border: 2px solid var(--bg);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .timeline-week {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--accent);
+    margin-bottom: 6px;
+  }
+
+  .timeline-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 17px;
+    font-weight: 700;
+    margin-bottom: 8px;
+  }
+
+  .timeline-tasks {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .timeline-tasks li {
+    font-size: 12px;
+    color: var(--muted);
+    padding-left: 16px;
+    position: relative;
+    line-height: 1.5;
+  }
+
+  .timeline-tasks li::before {
+    content: '▸';
+    position: absolute;
+    left: 0;
+    color: var(--accent2);
+  }
+
+  .milestone {
+    background: linear-gradient(135deg, rgba(255,107,53,0.1), rgba(78,205,196,0.1));
+    border: 1px solid rgba(255,107,53,0.3);
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin-top: 12px;
+    font-size: 12px;
+  }
+
+  .milestone strong {
+    color: var(--accent3);
+    display: block;
+    font-size: 10px;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+
+  /* Income projector */
+  .income-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 28px;
+    margin-bottom: 16px;
+  }
+
+  .income-title {
+    font-family: 'Syne', sans-serif;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 20px;
+    color: var(--accent3);
+  }
+
+  .income-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+
+  .income-row:last-child { border-bottom: none; }
+
+  .income-label { color: var(--muted); }
+  .income-value { color: var(--text); font-weight: 500; }
+  .income-value.highlight { color: var(--green); font-size: 18px; font-family: 'Syne', sans-serif; font-weight: 700; }
+
+  .clients-slider {
+    margin: 24px 0;
+  }
+
+  .slider-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--muted);
+    margin-bottom: 10px;
+  }
+
+  .slider-label span { color: var(--accent2); }
+
+  input[type=range] {
+    width: 100%;
+    -webkit-appearance: none;
+    height: 4px;
+    background: var(--border);
+    border-radius: 2px;
+    outline: none;
+  }
+
+  input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: var(--accent);
+    cursor: pointer;
+    border: 2px solid var(--bg);
+  }
+
+  /* Tools section */
+  .tools-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+    gap: 12px;
+    margin-bottom: 24px;
+  }
+
+  .tool-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 18px;
+    transition: border-color 0.2s;
+  }
+
+  .tool-card:hover { border-color: var(--accent2); }
+
+  .tool-category {
+    font-size: 10px;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 12px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .tool-name {
+    font-family: 'Syne', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 4px;
+  }
+
+  .tool-desc {
+    font-size: 11px;
+    color: var(--muted);
+    line-height: 1.5;
+    margin-bottom: 10px;
+  }
+
+  .tool-cost {
+    font-size: 11px;
+    color: var(--green);
+  }
+
+  /* Progress tracker */
+  .checklist {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .check-item {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 14px 18px;
+    cursor: pointer;
+    transition: all 0.2s;
+    user-select: none;
+  }
+
+  .check-item:hover { border-color: var(--accent2); }
+  .check-item.done { opacity: 0.5; }
+  .check-item.done .check-box { background: var(--green); border-color: var(--green); }
+  .check-item.done .check-label { text-decoration: line-through; }
+
+  .check-box {
+    width: 20px;
+    height: 20px;
+    border: 2px solid var(--border);
+    border-radius: 5px;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    transition: all 0.2s;
+  }
+
+  .check-label {
+    font-size: 13px;
+    line-height: 1.4;
+    flex: 1;
+  }
+
+  .check-phase {
+    font-size: 10px;
+    color: var(--muted);
+    white-space: nowrap;
+  }
+
+  .progress-bar-wrap {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 20px;
+    margin-bottom: 24px;
+  }
+
+  .progress-top {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 12px;
+    font-size: 13px;
+  }
+
+  .progress-track {
+    height: 6px;
+    background: var(--surface2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+
+  .progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, var(--accent), var(--accent2));
+    border-radius: 3px;
+    transition: width 0.4s ease;
+  }
+
+  /* Animations */
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(16px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  .section.active { animation: fadeIn 0.3s ease; }
+
+  /* Responsive */
+  @media (max-width: 600px) {
+    .nav-btn { font-size: 10px; padding: 8px 10px; }
+    .skill-grid { grid-template-columns: 1fr; }
+    .tools-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <!-- Header -->
+  <div class="header">
+    <div class="eyebrow">Real Estate AI Agency — Master Blueprint</div>
+    <h1>Every Service.<br>Every <span>Skill.</span><br>Full Roadmap.</h1>
+    <p class="subtitle">Your complete guide from student freelancer to $5,000/month AI automation agency serving USA real estate agents.</p>
+  </div>
+
+  <!-- Nav -->
+  <div class="nav">
+    <button class="nav-btn active" onclick="showSection('services')">Services</button>
+    <button class="nav-btn" onclick="showSection('skills')">Skills to Learn</button>
+    <button class="nav-btn" onclick="showSection('roadmap')">90-Day Roadmap</button>
+    <button class="nav-btn" onclick="showSection('tools')">Tools Stack</button>
+    <button class="nav-btn" onclick="showSection('income')">Income Calc</button>
+    <button class="nav-btn" onclick="showSection('tracker')">My Progress</button>
+  </div>
+
+  <!-- SERVICES -->
+  <div id="services" class="section active">
+    <div class="section-header">
+      <div class="section-title">What You'll Sell</div>
+      <div class="section-desc">Three tiers of services. Start with Core, add Upsells as you grow, offer Premium to top clients.</div>
+    </div>
+
+    <div class="service-card">
+      <div class="card-top">
+        <div>
+          <div class="card-icon">🤖</div>
+          <div class="card-title">AI Social Media Autopilot</div>
+          <div class="card-price">$800 – $1,200 / month</div>
+        </div>
+        <span class="badge badge-core">Core Service</span>
+      </div>
+      <div class="card-desc">30 AI-generated posts/month scheduled automatically to Instagram, Facebook, and LinkedIn. Captions written in the agent's voice. Hashtags, CTAs, content calendar included.</div>
+      <div class="pain-box">
+        <strong>Agent's Pain</strong>
+        "I know I need to post but I never have time. I start then disappear for weeks."
+      </div>
+      <div class="deliverables">
+        <span class="tag">30 posts/month</span>
+        <span class="tag">Auto-scheduled</span>
+        <span class="tag">AI captions</span>
+        <span class="tag">Hashtag research</span>
+        <span class="tag">Monthly report</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="card-top">
+        <div>
+          <div class="card-icon">⚡</div>
+          <div class="card-title">Instant Lead Follow-Up System</div>
+          <div class="card-price">$600 – $900 / month</div>
+        </div>
+        <span class="badge badge-core">Core Service</span>
+      </div>
+      <div class="card-desc">When a lead submits a form (Zillow, website, Facebook ad), they receive a personalized SMS within 60 seconds and a follow-up email in 10 minutes — automatically, 24/7.</div>
+      <div class="pain-box">
+        <strong>Agent's Pain</strong>
+        "I lose leads because I see their inquiry 3 hours later. By then they've called someone else."
+      </div>
+      <div class="deliverables">
+        <span class="tag">60-sec SMS response</span>
+        <span class="tag">AI personalization</span>
+        <span class="tag">Email sequence</span>
+        <span class="tag">CRM auto-update</span>
+        <span class="tag">Agent notification</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="card-top">
+        <div>
+          <div class="card-icon">💬</div>
+          <div class="card-title">Instagram & Facebook DM Bot</div>
+          <div class="card-price">$400 – $600 / month</div>
+        </div>
+        <span class="badge badge-upsell">Upsell</span>
+      </div>
+      <div class="card-desc">AI responds to DMs instantly, qualifies leads with smart questions, and books calls directly into the agent's calendar — without the agent ever touching their phone.</div>
+      <div class="pain-box">
+        <strong>Agent's Pain</strong>
+        "People DM me but I miss half of them or reply too late. I can't be on my phone all day."
+      </div>
+      <div class="deliverables">
+        <span class="tag">Instant DM reply</span>
+        <span class="tag">Lead qualification</span>
+        <span class="tag">Calendly booking</span>
+        <span class="tag">Hot lead alerts</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="card-top">
+        <div>
+          <div class="card-icon">📊</div>
+          <div class="card-title">Automated Monthly Performance Report</div>
+          <div class="card-price">$200 – $300 / month (add-on)</div>
+        </div>
+        <span class="badge badge-upsell">Upsell</span>
+      </div>
+      <div class="card-desc">A branded PDF report generates and emails itself to the client on the 1st of every month. Shows reach, engagement, leads captured, top posts, and next month preview.</div>
+      <div class="pain-box">
+        <strong>Agent's Pain</strong>
+        "I have no idea if my social media is actually working. It feels like posting into the void."
+      </div>
+      <div class="deliverables">
+        <span class="tag">Auto-generated PDF</span>
+        <span class="tag">Auto-emailed</span>
+        <span class="tag">Branded design</span>
+        <span class="tag">Key metrics</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="card-top">
+        <div>
+          <div class="card-icon">🌐</div>
+          <div class="card-title">AI-Powered Agent Website</div>
+          <div class="card-price">$800 – $1,500 one-time + $150/month hosting</div>
+        </div>
+        <span class="badge badge-premium">Premium</span>
+      </div>
+      <div class="card-desc">A professional real estate agent website with built-in lead capture forms, AI chatbot, property search, testimonials section, and SEO optimization. One-time setup + monthly management.</div>
+      <div class="pain-box">
+        <strong>Agent's Pain</strong>
+        "My website is outdated and ugly. I'm embarrassed to send people there."
+      </div>
+      <div class="deliverables">
+        <span class="tag">Custom design</span>
+        <span class="tag">Lead capture</span>
+        <span class="tag">AI chatbot</span>
+        <span class="tag">SEO setup</span>
+        <span class="tag">Mobile optimized</span>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="card-top">
+        <div>
+          <div class="card-icon">🎯</div>
+          <div class="card-title">Full Agent Autopilot Bundle</div>
+          <div class="card-price">$1,800 – $2,500 / month</div>
+        </div>
+        <span class="badge badge-premium">Premium Bundle</span>
+      </div>
+      <div class="card-desc">Everything combined. Social media + lead follow-up + DM automation + monthly reports + weekly strategy call. Positioned as a full "digital marketing department" for the agent.</div>
+      <div class="pain-box">
+        <strong>Agent's Pain</strong>
+        "I need someone to handle all of my online presence so I can focus on closing deals."
+      </div>
+      <div class="deliverables">
+        <span class="tag">All 4 services</span>
+        <span class="tag">Weekly call</span>
+        <span class="tag">Priority support</span>
+        <span class="tag">Strategy included</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SKILLS -->
+  <div id="skills" class="section">
+    <div class="section-header">
+      <div class="section-title">Skills to Master</div>
+      <div class="section-desc">Learn in this exact order. Each phase unlocks the next service tier.</div>
+    </div>
+
+    <div class="skill-phase">
+      <div class="phase-header">
+        <div class="phase-number">1</div>
+        <div class="phase-info">
+          <h3>Automation Foundation</h3>
+          <p>Week 1–2 · Must learn first. Everything depends on this.</p>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Make.com</div>
+            <span class="skill-time">1 week</span>
+          </div>
+          <div class="skill-desc">The backbone of everything you build. Connects apps, triggers automations, handles logic. More powerful than Zapier for your use case.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=make.com+tutorial+beginners" target="_blank">YouTube: Make.com beginner tutorials</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">ChatGPT API</div>
+            <span class="skill-time">3 days</span>
+          </div>
+          <div class="skill-desc">How to call the OpenAI API to generate custom content. Prompt engineering for consistent real estate content in any agent's voice.</div>
+          <a class="resource-link" href="https://platform.openai.com/docs" target="_blank">OpenAI API docs</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Prompt Engineering</div>
+            <span class="skill-time">1 week</span>
+          </div>
+          <div class="skill-desc">Writing prompts that produce consistent, high-quality real estate content. Voice matching, tone control, structured outputs. This is a skill that compounds.</div>
+          <a class="resource-link" href="https://www.promptingguide.ai" target="_blank">Prompting Guide (free)</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Webhooks & APIs</div>
+            <span class="skill-time">4 days</span>
+          </div>
+          <div class="skill-desc">Understanding how apps talk to each other. How to trigger Make.com from a form submission, how to send data between services. Fundamental to everything.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=webhooks+explained+beginners" target="_blank">YouTube: Webhooks explained</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-phase">
+      <div class="phase-header">
+        <div class="phase-number">2</div>
+        <div class="phase-info">
+          <h3>Social Media Automation</h3>
+          <p>Week 2–3 · Unlocks your Core Service #1</p>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Buffer / Metricool</div>
+            <span class="skill-time">2 days</span>
+          </div>
+          <div class="skill-desc">Social scheduling tools. Learn to manage multiple client accounts, schedule 30 days at once, read analytics. Metricool is better for agencies — multi-client dashboard.</div>
+          <a class="resource-link" href="https://metricool.com/blog" target="_blank">Metricool blog tutorials</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Canva for Agencies</div>
+            <span class="skill-time">3 days</span>
+          </div>
+          <div class="skill-desc">Create branded real estate post templates once, resize and repurpose forever. Canva Brand Kit, template systems, bulk creation. Clients love visual consistency.</div>
+          <a class="resource-link" href="https://www.canva.com/learn/" target="_blank">Canva Design School</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Instagram & Facebook APIs</div>
+            <span class="skill-time">3 days</span>
+          </div>
+          <div class="skill-desc">How to connect client social accounts to your tools. OAuth, access tokens, permissions. Mainly handled through Make.com but you need to understand the flow.</div>
+          <a class="resource-link" href="https://developers.facebook.com/docs" target="_blank">Meta Developer Docs</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Real Estate Content Strategy</div>
+            <span class="skill-time">1 week</span>
+          </div>
+          <div class="skill-desc">What content works for agents. Listing posts, market updates, testimonials, personality content. Study top-performing real estate accounts. Know what converts.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=real+estate+social+media+strategy+2024" target="_blank">YouTube: RE social strategy</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-phase">
+      <div class="phase-header">
+        <div class="phase-number">3</div>
+        <div class="phase-info">
+          <h3>Lead Automation & CRM</h3>
+          <p>Week 3–4 · Unlocks Core Service #2 — highest value service</p>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Twilio (SMS)</div>
+            <span class="skill-time">3 days</span>
+          </div>
+          <div class="skill-desc">Send automated SMS messages programmatically. Set up phone numbers, build SMS sequences, handle replies. The 60-second lead response runs on Twilio.</div>
+          <a class="resource-link" href="https://www.twilio.com/docs" target="_blank">Twilio Docs</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Google Sheets as CRM</div>
+            <span class="skill-time">2 days</span>
+          </div>
+          <div class="skill-desc">Build a simple lead tracking system in Google Sheets connected to Make.com. Every lead auto-populates. Agents can see their pipeline in real time. Simple but powerful.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=google+sheets+crm+automation" target="_blank">YouTube: Sheets CRM automation</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Email Sequences</div>
+            <span class="skill-time">3 days</span>
+          </div>
+          <div class="skill-desc">Build multi-step email nurture sequences triggered by lead behavior. Use Gmail API via Make.com or a tool like Instantly.ai. Understand open rates, timing, personalization tokens.</div>
+          <a class="resource-link" href="https://instantly.ai/blog" target="_blank">Instantly.ai Blog</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Calendly + Booking Logic</div>
+            <span class="skill-time">1 day</span>
+          </div>
+          <div class="skill-desc">Set up booking pages, routing logic, automated reminders. When your DM bot qualifies a lead, Calendly handles the booking. Simple but essential to the full flow.</div>
+          <a class="resource-link" href="https://help.calendly.com" target="_blank">Calendly Help Center</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-phase">
+      <div class="phase-header">
+        <div class="phase-number">4</div>
+        <div class="phase-info">
+          <h3>DM Automation & Chatbots</h3>
+          <p>Week 4–5 · Unlocks Upsell Service</p>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">ManyChat</div>
+            <span class="skill-time">1 week</span>
+          </div>
+          <div class="skill-desc">Build Instagram and Facebook DM automation flows. Keyword triggers, conditional logic, AI integration, Calendly connection. The most important tool for the DM bot service.</div>
+          <a class="resource-link" href="https://manychat.com/blog" target="_blank">ManyChat Academy (free)</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Conversational Flow Design</div>
+            <span class="skill-time">4 days</span>
+          </div>
+          <div class="skill-desc">How to design chatbot conversations that feel human. Decision trees, fallback handling, lead qualification scripts. Bad flows kill trust. Good flows close sales.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=chatbot+conversation+design" target="_blank">YouTube: Chatbot flow design</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="skill-phase">
+      <div class="phase-header">
+        <div class="phase-number">5</div>
+        <div class="phase-info">
+          <h3>Sales & Client Management</h3>
+          <p>Week 5–6 · Turns skills into revenue</p>
+        </div>
+      </div>
+      <div class="skill-grid">
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Cold Email Copywriting</div>
+            <span class="skill-time">1 week</span>
+          </div>
+          <div class="skill-desc">Writing emails that get replies from busy real estate agents. Subject lines, opening hooks, social proof, single clear CTA. Study Alex Berman and Justin Michael method.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=cold+email+copywriting+b2b" target="_blank">YouTube: Cold email copywriting</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Discovery Call Framework</div>
+            <span class="skill-time">3 days</span>
+          </div>
+          <div class="skill-desc">How to run a 20-minute sales call with an agent. Pain identification, solution presentation, objection handling, closing. Script it first, internalize later.</div>
+          <a class="resource-link" href="https://www.youtube.com/results?search_query=discovery+call+framework+agency" target="_blank">YouTube: Discovery call agency</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Notion Client Management</div>
+            <span class="skill-time">2 days</span>
+          </div>
+          <div class="skill-desc">Build your agency OS in Notion. Client dashboards, onboarding checklists, content calendars, task tracking. Looks professional, keeps you organized as you scale.</div>
+          <a class="resource-link" href="https://www.notion.so/templates" target="_blank">Notion Agency Templates</a>
+        </div>
+        <div class="skill-item">
+          <div class="skill-top">
+            <div class="skill-name">Loom for Async Communication</div>
+            <span class="skill-time">1 day</span>
+          </div>
+          <div class="skill-desc">Record short video updates for clients instead of long emails. "Here's what I built this week" video builds massive trust. Also your best sales tool — show don't tell.</div>
+          <a class="resource-link" href="https://www.loom.com" target="_blank">Loom.com (free tier)</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ROADMAP -->
+  <div id="roadmap" class="section">
+    <div class="section-header">
+      <div class="section-title">90-Day Action Plan</div>
+      <div class="section-desc">Exact steps, week by week. Follow this and you'll have paying clients by day 60.</div>
+    </div>
+
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 1–2</div>
+        <div class="timeline-title">Build Your Foundation</div>
+        <ul class="timeline-tasks">
+          <li>Rewrite Upwork profile — headline targets real estate agents specifically</li>
+          <li>Buy domain (youragencyname.com) + Google Workspace email ($25 total)</li>
+          <li>Build one-page Framer website with your service, process, and contact form</li>
+          <li>Sign up for Make.com, watch 4 hours of tutorials, build first test automation</li>
+          <li>Create Apollo.io account, find 200 real estate agents in one US city</li>
+          <li>Sign up for Buffer or Metricool, connect a test Instagram account</li>
+        </ul>
+        <div class="milestone">
+          <strong>Week 2 Milestone</strong>
+          Professional online presence live. First automation running. 200 prospects identified.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 3–4</div>
+        <div class="timeline-title">Build Your Demo System</div>
+        <ul class="timeline-tasks">
+          <li>Build the lead follow-up automation: Form → Make.com → ChatGPT → Twilio SMS</li>
+          <li>Create a 30-post content calendar using ChatGPT for a fake "demo agent"</li>
+          <li>Schedule all 30 posts in Buffer to show a full month automated</li>
+          <li>Build a basic ManyChat DM flow with Calendly booking at the end</li>
+          <li>Record a 3-minute Loom demo video showing all 3 systems working live</li>
+          <li>Create a Notion client onboarding template that looks premium</li>
+        </ul>
+        <div class="milestone">
+          <strong>Week 4 Milestone</strong>
+          Full demo system built and recorded. Sales weapon ready.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 5–6</div>
+        <div class="timeline-title">Launch Outreach — Get First Client Free</div>
+        <ul class="timeline-tasks">
+          <li>Send 20 cold emails/day to real estate agents (use your written templates)</li>
+          <li>Connect with 15 agents/day on LinkedIn with personalized notes</li>
+          <li>Post 3x/week on LinkedIn about real estate automation insights</li>
+          <li>Update Upwork profile, post a fixed-price project, bid on 5 relevant jobs</li>
+          <li>Offer first client the full system FREE for 30 days (no credit card, no risk)</li>
+          <li>When someone says yes — onboard them using your Notion template</li>
+        </ul>
+        <div class="milestone">
+          <strong>Week 6 Milestone</strong>
+          First free client onboarded. Real system running for a real agent.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 7–8</div>
+        <div class="timeline-title">Convert Free to Paid + Get Case Study</div>
+        <ul class="timeline-tasks">
+          <li>Document every result your free client gets — screenshot, record, measure</li>
+          <li>After 30 days: present results on a call, transition to paid ($800–1,200/month)</li>
+          <li>Turn their results into a written + video case study</li>
+          <li>Add case study to website, Upwork profile, LinkedIn, cold emails</li>
+          <li>Continue outreach — now with social proof, close rate doubles</li>
+          <li>Target: 2 more paying clients by end of week 8</li>
+        </ul>
+        <div class="milestone">
+          <strong>Week 8 Milestone</strong>
+          First paying client. Real case study. 2–3 client conversations active.
+        </div>
+      </div>
+
+      <div class="timeline-item">
+        <div class="timeline-dot"></div>
+        <div class="timeline-week">Week 9–12</div>
+        <div class="timeline-title">Scale to $3,000–5,000/Month</div>
+        <ul class="timeline-tasks">
+          <li>Systematize delivery — document your exact process for each service</li>
+          <li>Build a standardized onboarding flow that takes 3 hours max per new client</li>
+          <li>Offer upsells to existing clients (DM bot, monthly report add-on)</li>
+          <li>Hire one VA ($150–200/month) to handle content scheduling and basic tasks</li>
+          <li>You focus only on: outreach, sales calls, client relationships</li>
+          <li>Target: 4–6 paying clients by end of month 3</li>
+        </ul>
+        <div class="milestone">
+          <strong>Day 90 Milestone</strong>
+          $3,200–7,200/month recurring revenue. Agency mode activated.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- TOOLS -->
+  <div id="tools" class="section">
+    <div class="section-header">
+      <div class="section-title">Your Complete Tool Stack</div>
+      <div class="section-desc">Everything you need. Total monthly cost: ~$66. You charge clients $800–2,500/month.</div>
+    </div>
+
+    <div class="tools-grid">
+      <div class="tool-card">
+        <div class="tool-category">Automation Backbone</div>
+        <div class="tool-name">Make.com</div>
+        <div class="tool-desc">Connects everything. Runs all your automation workflows. More powerful than Zapier for complex flows.</div>
+        <div class="tool-cost">$20/month (Starter)</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">AI Engine</div>
+        <div class="tool-name">OpenAI API</div>
+        <div class="tool-desc">Powers all content generation and intelligent responses. Pay per use — roughly $10/month for 5 clients.</div>
+        <div class="tool-cost">~$10/month</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">DM Automation</div>
+        <div class="tool-name">ManyChat</div>
+        <div class="tool-desc">Instagram + Facebook DM flows. Keyword triggers, lead qualification, Calendly booking integration.</div>
+        <div class="tool-cost">$15/month</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Social Scheduling</div>
+        <div class="tool-name">Metricool</div>
+        <div class="tool-desc">Schedule posts for multiple client accounts. Analytics dashboard. Better than Buffer for agency use.</div>
+        <div class="tool-cost">$15/month</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">SMS Sending</div>
+        <div class="tool-name">Twilio</div>
+        <div class="tool-desc">Programmatic SMS for lead follow-up. Pay per message. Roughly $1 per 100 SMS — very cheap for the value.</div>
+        <div class="tool-cost">~$5/month</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Professional Email</div>
+        <div class="tool-name">Google Workspace</div>
+        <div class="tool-desc">yourname@youragency.com. Non-negotiable for USA clients. Gmail is not professional enough.</div>
+        <div class="tool-cost">$6/month</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Lead Research</div>
+        <div class="tool-name">Apollo.io</div>
+        <div class="tool-desc">Find real estate agents' emails and phone numbers. Free tier gives 50 credits/month. Upgrade when you're profitable.</div>
+        <div class="tool-cost">Free tier</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Agency Website</div>
+        <div class="tool-name">Framer</div>
+        <div class="tool-desc">Build a stunning one-page agency site without code. Free tier works until you have paying clients.</div>
+        <div class="tool-cost">Free → $15/month</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Client Management</div>
+        <div class="tool-name">Notion</div>
+        <div class="tool-desc">Your agency operating system. Client dashboards, onboarding docs, content calendars, task tracking.</div>
+        <div class="tool-cost">Free</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Sales Videos</div>
+        <div class="tool-name">Loom</div>
+        <div class="tool-desc">Record demo videos and client updates. Your best sales tool. Free tier: 25 videos, enough to start.</div>
+        <div class="tool-cost">Free</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Booking</div>
+        <div class="tool-name">Calendly</div>
+        <div class="tool-desc">Sales call booking + integrated into your DM bot. Free tier handles everything you need early on.</div>
+        <div class="tool-cost">Free</div>
+      </div>
+      <div class="tool-card">
+        <div class="tool-category">Design</div>
+        <div class="tool-name">Canva Pro</div>
+        <div class="tool-desc">Create real estate post templates, reports, proposals. Brand Kit feature saves hours per client per month.</div>
+        <div class="tool-cost">$15/month</div>
+      </div>
+    </div>
+
+    <div class="income-card">
+      <div class="income-title">📊 Your Monthly Economics</div>
+      <div class="income-row">
+        <span class="income-label">Total tool costs</span>
+        <span class="income-value">~$66/month</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Time per client per month</span>
+        <span class="income-value">4–6 hours</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Revenue per client</span>
+        <span class="income-value">$800–1,200/month</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Profit margin</span>
+        <span class="income-value highlight">90%+</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- INCOME CALCULATOR -->
+  <div id="income" class="section">
+    <div class="section-header">
+      <div class="section-title">Income Calculator</div>
+      <div class="section-desc">See what your agency earns at different client counts and pricing levels.</div>
+    </div>
+
+    <div class="income-card">
+      <div class="income-title">Adjust your scenario</div>
+
+      <div class="clients-slider">
+        <div class="slider-label">
+          <span>Number of clients</span>
+          <span id="clientCount">3 clients</span>
+        </div>
+        <input type="range" min="1" max="20" value="3" id="clientSlider" oninput="updateCalc()">
+      </div>
+
+      <div class="clients-slider">
+        <div class="slider-label">
+          <span>Average monthly price per client</span>
+          <span id="priceVal">$1,000</span>
+        </div>
+        <input type="range" min="500" max="2500" step="100" value="1000" id="priceSlider" oninput="updateCalc()">
+      </div>
+
+      <div class="income-row">
+        <span class="income-label">Gross monthly revenue</span>
+        <span class="income-value" id="grossRev">$3,000</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Tool costs</span>
+        <span class="income-value">−$66</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Hours worked/month</span>
+        <span class="income-value" id="hoursWork">15–18 hrs</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Net monthly profit</span>
+        <span class="income-value highlight" id="netProfit">$2,934</span>
+      </div>
+      <div class="income-row">
+        <span class="income-label">Effective hourly rate</span>
+        <span class="income-value highlight" id="hourlyRate">~$163/hr</span>
+      </div>
+    </div>
+
+    <div class="income-card">
+      <div class="income-title">📈 Growth Timeline (Conservative)</div>
+      <div class="income-row"><span class="income-label">Month 1</span><span class="income-value">$0 — building & learning</span></div>
+      <div class="income-row"><span class="income-label">Month 2</span><span class="income-value">$800–1,200 — first paying client</span></div>
+      <div class="income-row"><span class="income-label">Month 3</span><span class="income-value">$2,400–3,600 — 3 clients</span></div>
+      <div class="income-row"><span class="income-label">Month 6</span><span class="income-value highlight">$5,000–8,000 — 5–8 clients</span></div>
+      <div class="income-row"><span class="income-label">Month 12</span><span class="income-value highlight">$10,000–20,000 — team + systems</span></div>
+    </div>
+  </div>
+
+  <!-- TRACKER -->
+  <div id="tracker" class="section">
+    <div class="section-header">
+      <div class="section-title">My Progress Tracker</div>
+      <div class="section-desc">Check off tasks as you complete them. Click any item to mark it done.</div>
+    </div>
+
+    <div class="progress-bar-wrap">
+      <div class="progress-top">
+        <span>Overall Progress</span>
+        <span id="progressText">0 / 24 completed</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+      </div>
+    </div>
+
+    <div class="checklist" id="checklist">
+      <!-- Phase 1 -->
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Rewrite Upwork profile targeting real estate agents</span>
+        <span class="check-phase">Week 1</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Buy domain + set up Google Workspace email</span>
+        <span class="check-phase">Week 1</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Build one-page agency website on Framer</span>
+        <span class="check-phase">Week 1</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Sign up for Make.com + watch 4hrs of tutorials</span>
+        <span class="check-phase">Week 1</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Get OpenAI API key + test first API call</span>
+        <span class="check-phase">Week 1</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Find 200 real estate agents on Apollo.io</span>
+        <span class="check-phase">Week 2</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Sign up for Metricool, connect test social accounts</span>
+        <span class="check-phase">Week 2</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Build lead follow-up automation: Form → Make.com → SMS</span>
+        <span class="check-phase">Week 3</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Set up Twilio account + test SMS sending</span>
+        <span class="check-phase">Week 3</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Generate 30 demo posts using ChatGPT prompt</span>
+        <span class="check-phase">Week 3</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Schedule 30 posts in Metricool for demo account</span>
+        <span class="check-phase">Week 3</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Build ManyChat DM flow with Calendly integration</span>
+        <span class="check-phase">Week 4</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Record 3-minute Loom demo video showing all systems</span>
+        <span class="check-phase">Week 4</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Create Notion client onboarding template</span>
+        <span class="check-phase">Week 4</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Write cold email sequence (3 emails)</span>
+        <span class="check-phase">Week 5</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Send first 20 cold emails to real estate agents</span>
+        <span class="check-phase">Week 5</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Connect with 15 agents on LinkedIn</span>
+        <span class="check-phase">Week 5</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Post first LinkedIn content piece</span>
+        <span class="check-phase">Week 5</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Land first free client — system running for real agent</span>
+        <span class="check-phase">Week 6</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Document results from free client (screenshots, data)</span>
+        <span class="check-phase">Week 7</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Convert free client to paid ($800–1,200/month)</span>
+        <span class="check-phase">Week 8</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Create written + video case study from first client</span>
+        <span class="check-phase">Week 8</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Land 2nd and 3rd paying client</span>
+        <span class="check-phase">Month 3</span>
+      </div>
+      <div class="check-item" onclick="toggleCheck(this)">
+        <div class="check-box">✓</div>
+        <span class="check-label">Hire first VA to handle delivery tasks</span>
+        <span class="check-phase">Month 3</span>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function showSection(id) {
+    document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+    document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+    event.target.classList.add('active');
+  }
+
+  function updateCalc() {
+    const clients = parseInt(document.getElementById('clientSlider').value);
+    const price = parseInt(document.getElementById('priceSlider').value);
+    const gross = clients * price;
+    const net = gross - 66;
+    const hoursMin = clients * 4;
+    const hoursMax = clients * 6;
+    const hourlyMin = Math.round(net / hoursMax);
+    const hourlyMax = Math.round(net / hoursMin);
+
+    document.getElementById('clientCount').textContent = clients + ' client' + (clients > 1 ? 's' : '');
+    document.getElementById('priceVal').textContent = '$' + price.toLocaleString();
+    document.getElementById('grossRev').textContent = '$' + gross.toLocaleString();
+    document.getElementById('netProfit').textContent = '$' + net.toLocaleString();
+    document.getElementById('hoursWork').textContent = hoursMin + '–' + hoursMax + ' hrs';
+    document.getElementById('hourlyRate').textContent = '~$' + hourlyMin + '–$' + hourlyMax + '/hr';
+  }
+
+  function toggleCheck(item) {
+    item.classList.toggle('done');
+    updateProgress();
+  }
+
+  function updateProgress() {
+    const all = document.querySelectorAll('.check-item');
+    const done = document.querySelectorAll('.check-item.done');
+    const pct = Math.round((done.length / all.length) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressText').textContent = done.length + ' / ' + all.length + ' completed';
+  }
+</script>
+</body>
+</html>
